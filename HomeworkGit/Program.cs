@@ -2,24 +2,31 @@
 {
     internal class Program
     {
-        static long Fib(int n)
+        static void Fib(int n)
         {
-            if (n <= 0)
-                throw new ArgumentException("n должно быть положительным целым числом");
-            if (n == 1)
-                return 0;
-            if (n == 2)
-                return 1;
-            return Fib(n - 1) + Fib(n - 2);
+            if (n >= 1)
+                Console.WriteLine(0);
+            if (n >= 2)
+                Console.WriteLine(1);
+
+            long prev = 0;
+            long current = 1;
+            for (int i = 3; i <= n; i++)
+            {
+                long next = prev + current;
+                Console.WriteLine(next);
+                prev = current;
+                current = next;
+            }
         }
 
         static void Main()
         {
-            Console.Write("Введите номер числа Фибоначчи n: ");
+            Console.Write("Введите количество чисел Фибоначчи n: ");
             if (int.TryParse(Console.ReadLine(), out int n) && n > 0)
             {
-                long result = Fib(n);
-                Console.WriteLine($"fib({n}) = {result}");
+                Console.WriteLine($"Первые {n} чисел Фибоначчи (начиная с 0, 1):");
+                Fib(n);
             }
             else
             {
